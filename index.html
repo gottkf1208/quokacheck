@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="회장 체크리스트">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2563EB">
+<meta name="format-detection" content="telephone=no">
+<title>2026 경기도 교육연구회 회장 체크리스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --blue: #2563EB;
+  --blue-soft: #EFF6FF;
+  --blue-dark: #1E40AF;
+  --green: #10B981;
+  --green-soft: #ECFDF5;
+  --amber: #F59E0B;
+  --pink: #EC4899;
+  --purple: #8B5CF6;
+  --brown: #8B6F47;
+  --red: #EF4444;
+
+  --ink-900: #0F172A;
+  --ink-800: #1E293B;
+  --ink-700: #334155;
+  --ink-600: #475569;
+  --ink-500: #64748B;
+  --ink-400: #94A3B8;
+  --ink-300: #CBD5E1;
+  --ink-200: #E2E8F0;
+  --ink-100: #F1F5F9;
+  --ink-50: #F8FAFC;
+  --white: #FFFFFF;
+  --bg: #FAFBFC;
+
+  --font-kr: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
+  --font-en: 'Inter', -apple-system, sans-serif;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 6px -2px rgba(15, 23, 42, 0.04), 0 10px 15px -3px rgba(15, 23, 42, 0.08);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--font-kr);
+  color: var(--ink-900);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+@media (max-width: 720px) {
+  input, textarea { font-size: 16px !important; }
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, textarea { font-family: inherit; color: inherit; outline: none; border: none; background: transparent; }
+
+.navbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--ink-200);
+  padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.nav-title {
+  font-size: 15px; font-weight: 700; color: var(--ink-900);
+  letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+}
+.nav-title-mark {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--ink-900); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-en); font-weight: 700; font-size: 13px;
+}
+
+.nav-actions { display: flex; gap: 4px; align-items: center; }
+
+.save-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 0 10px; height: 28px; border-radius: 999px;
+  font-size: 11px; font-weight: 500; color: var(--ink-500);
+  background: var(--ink-50); margin-right: 4px;
+  transition: all 200ms var(--ease);
+}
+.save-status .save-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--green);
+  transition: background 200ms;
+}
+.save-status.saving { background: var(--blue-soft); color: var(--blue-dark); }
+.save-status.saving .save-dot { background: var(--blue); animation: pulse 1s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.nav-btn {
+  height: 34px; padding: 0 12px; border-radius: 8px;
+  font-size: 13px; font-weight: 500; color: var(--ink-600);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: all 180ms var(--ease);
+}
+.nav-btn:hover { background: var(--ink-100); color: var(--ink-900); }
+.nav-btn svg { width: 14px; height: 14px; }
+
+.nav-btn-primary {
+  height: 34px; padding: 0 14px; border-radius: 8px;
+  font-size: 13px; font-weight: 600; color: white;
+  background: var(--ink-900);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: all 180ms var(--ease);
+}
+.nav-btn-primary:hover { background: var(--blue-dark); }
+.nav-btn-primary svg { width: 14px; height: 14px; }
+
+.container {
+  max-width: 960px; margin: 0 auto; padding: 32px 24px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.home-header {
+  margin-bottom: 28px;
+}
+.home-title {
+  font-size: 26px; font-weight: 800; color: var(--ink-900);
+  letter-spacing: -0.03em; line-height: 1.25; margin-bottom: 6px;
+}
+.home-subtitle {
+  font-size: 14px; color: var(--ink-500);
+}
+
+.mobile-hint {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--blue-soft); border: 1px solid #DBEAFE;
+  border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 20px;
+}
+.mobile-hint-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: white; color: var(--blue);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.mobile-hint-icon svg { width: 16px; height: 16px; }
+.mobile-hint-text { flex: 1; min-width: 0; }
+.mobile-hint-title { font-size: 13px; font-weight: 600; color: var(--blue-dark); }
+.mobile-hint-desc { font-size: 11.5px; color: var(--ink-600); margin-top: 2px; }
+.mobile-hint-desc strong { color: var(--blue-dark); font-weight: 600; }
+.mobile-hint-close {
+  width: 28px; height: 28px; border-radius: 6px; color: var(--ink-500);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 180ms var(--ease); flex-shrink: 0;
+}
+.mobile-hint-close:hover { background: rgba(37, 99, 235, 0.1); color: var(--ink-900); }
+.mobile-hint-close svg { width: 14px; height: 14px; }
+
+.home-section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.home-section-title {
+  font-size: 13px; font-weight: 600; color: var(--ink-500);
+  letter-spacing: 0.02em;
+}
+.home-section-hint { font-size: 12px; color: var(--ink-400); font-family: var(--font-en); }
+
+.quarter-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px; margin-bottom: 32px;
+}
+.q-card {
+  background: white; border: 1px solid var(--ink-200);
+  border-radius: 12px; padding: 18px;
+  transition: all 180ms var(--ease);
+  cursor: pointer; text-align: left;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.q-card:hover {
+  border-color: var(--blue); box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.q-card.current {
+  border-color: var(--blue); background: var(--blue-soft);
+}
+.q-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.q-card-label {
+  font-size: 13px; font-weight: 700; color: var(--ink-900);
+  letter-spacing: -0.01em;
+}
+.q-card-badge {
+  font-size: 10px; font-weight: 700; padding: 3px 8px;
+  background: var(--blue); color: white; border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.q-card-months {
+  font-size: 11px; color: var(--ink-500); font-weight: 500;
+  font-family: var(--font-en);
+}
+.q-card-progress {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 4px;
+}
+.q-card-bar {
+  flex: 1; height: 6px; background: var(--ink-100);
+  border-radius: 999px; overflow: hidden;
+}
+.q-card-bar-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 500ms var(--ease); }
+.q-card-num {
+  font-family: var(--font-en); font-size: 12px; font-weight: 700;
+  color: var(--ink-900); white-space: nowrap;
+}
+.q-card-num .total { color: var(--ink-400); font-weight: 500; }
+
+.home-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin-bottom: 32px;
+}
+.home-stat {
+  background: white; border: 1px solid var(--ink-200);
+  border-radius: 12px; padding: 18px 20px;
+}
+.home-stat-label {
+  font-size: 12px; color: var(--ink-500); font-weight: 500;
+  margin-bottom: 8px;
+}
+.home-stat-num {
+  font-family: var(--font-en); font-size: 26px; font-weight: 700;
+  color: var(--ink-900); letter-spacing: -0.03em; line-height: 1;
+}
+.home-stat-num .unit { font-size: 13px; color: var(--ink-400); font-weight: 500; margin-left: 2px; }
+.home-stat-sub {
+  font-size: 11px; color: var(--ink-500); margin-top: 6px;
+}
+
+.home-user-card {
+  background: white; border: 1px solid var(--ink-200);
+  border-radius: 12px; padding: 20px 22px;
+}
+.home-user-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.home-user-title {
+  font-size: 13px; font-weight: 600; color: var(--ink-900);
+}
+.home-user-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.home-user-field label {
+  display: block; font-size: 11px; color: var(--ink-500);
+  font-weight: 600; margin-bottom: 5px; letter-spacing: 0.02em;
+}
+.home-user-field input {
+  width: 100%; height: 34px; padding: 0 12px;
+  background: var(--ink-50); border: 1px solid transparent;
+  border-radius: 8px; font-size: 13px; font-weight: 500;
+  transition: all 180ms var(--ease);
+}
+.home-user-field input:hover { background: white; border-color: var(--ink-200); }
+.home-user-field input:focus { background: white; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+
+.detail-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 24px;
+}
+.back-btn {
+  height: 34px; padding: 0 12px; border-radius: 8px;
+  font-size: 13px; font-weight: 500; color: var(--ink-600);
+  display: inline-flex; align-items: center; gap: 6px;
+  background: white; border: 1px solid var(--ink-200);
+  transition: all 180ms var(--ease);
+}
+.back-btn:hover { background: var(--ink-50); color: var(--ink-900); }
+.back-btn svg { width: 14px; height: 14px; }
+
+.detail-title-row {
+  display: flex; align-items: baseline; gap: 12px;
+  flex: 1;
+}
+.detail-title {
+  font-size: 22px; font-weight: 800; color: var(--ink-900);
+  letter-spacing: -0.02em;
+}
+.detail-months {
+  font-size: 13px; color: var(--ink-500); font-weight: 500;
+  font-family: var(--font-en);
+}
+
+.summary-row {
+  display: grid; grid-template-columns: 1.5fr 1fr;
+  gap: 12px; margin-bottom: 24px;
+}
+.summary-card {
+  background: white; border: 1px solid var(--ink-200);
+  border-radius: 12px; padding: 18px 20px;
+}
+.summary-main { display: flex; align-items: center; gap: 18px; }
+.ring-wrap { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
+.ring-wrap svg { transform: rotate(-90deg); width: 80px; height: 80px; }
+.ring-bg { fill: none; stroke: var(--ink-100); stroke-width: 6; }
+.ring-fg { fill: none; stroke: var(--blue); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 700ms var(--ease); }
+.ring-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-en); font-weight: 700; font-size: 18px; color: var(--ink-900); letter-spacing: -0.03em; }
+.summary-info { flex: 1; }
+.summary-label { font-size: 12px; color: var(--ink-500); font-weight: 500; margin-bottom: 4px; }
+.summary-big {
+  font-family: var(--font-en); font-size: 28px; font-weight: 700;
+  color: var(--ink-900); letter-spacing: -0.03em; line-height: 1;
+}
+.summary-big .total { font-size: 14px; color: var(--ink-400); font-weight: 500; margin-left: 2px; }
+.summary-bar { height: 5px; background: var(--ink-100); border-radius: 999px; margin-top: 10px; overflow: hidden; }
+.summary-bar-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 500ms var(--ease); }
+
+.memo-stat {
+  display: flex; flex-direction: column; justify-content: center; gap: 6px;
+}
+.memo-stat-num {
+  font-family: var(--font-en); font-size: 26px; font-weight: 700;
+  color: var(--ink-900); letter-spacing: -0.03em; line-height: 1;
+}
+.memo-stat-num .unit { font-size: 13px; color: var(--ink-400); font-weight: 500; margin-left: 2px; }
+.memo-stat-sub { font-size: 11px; color: var(--ink-500); }
+
+.toolbar {
+  display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap;
+}
+.segmented {
+  display: inline-flex; padding: 3px;
+  background: var(--ink-100); border-radius: 8px;
+}
+.seg-btn {
+  height: 30px; padding: 0 14px;
+  font-size: 12px; font-weight: 600; color: var(--ink-500);
+  border-radius: 6px; transition: all 180ms var(--ease);
+}
+.seg-btn:hover { color: var(--ink-900); }
+.seg-btn.active { background: white; color: var(--ink-900); box-shadow: var(--shadow-sm); }
+
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 14px;
+  background: white; border: 1px solid var(--ink-200);
+  border-radius: 8px; flex: 1; max-width: 280px;
+  transition: all 180ms var(--ease);
+}
+.search-box:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+.search-box svg { width: 14px; height: 14px; color: var(--ink-400); flex-shrink: 0; }
+.search-box input { flex: 1; font-size: 13px; font-weight: 500; }
+.search-box input::placeholder { color: var(--ink-400); }
+
+.filter-count {
+  margin-left: auto; font-size: 12px; color: var(--ink-500); font-weight: 500;
+}
+.filter-count strong { color: var(--ink-900); font-weight: 700; font-family: var(--font-en); }
+
+.cat-accordion {
+  background: white; border: 1px solid var(--ink-200);
+  border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+  transition: all 180ms var(--ease);
+}
+.cat-accordion:hover { border-color: var(--ink-300); }
+.cat-accordion.open { box-shadow: var(--shadow-sm); }
+
+.cat-trigger {
+  width: 100%; padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px;
+  text-align: left; transition: background 180ms var(--ease);
+}
+.cat-trigger:hover { background: var(--ink-50); }
+
+.cat-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.cat-trigger-num {
+  font-family: var(--font-en); font-size: 14px; font-weight: 700;
+  color: var(--ink-500); letter-spacing: -0.02em;
+}
+.cat-trigger-title {
+  font-size: 15px; font-weight: 700; color: var(--ink-900);
+  letter-spacing: -0.02em;
+}
+.cat-trigger-sub {
+  font-size: 12px; color: var(--ink-500); margin-top: 2px;
+}
+.cat-trigger-main { flex: 1; min-width: 0; }
+.cat-trigger-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.cat-trigger-count {
+  font-family: var(--font-en); font-size: 13px; font-weight: 700;
+  color: var(--ink-900);
+}
+.cat-trigger-count .total { color: var(--ink-400); font-weight: 500; }
+.cat-trigger-count.complete { color: var(--green); }
+
+.cat-mini-bar { width: 50px; height: 4px; background: var(--ink-100); border-radius: 999px; overflow: hidden; }
+.cat-mini-bar-fill { height: 100%; border-radius: 999px; transition: width 400ms var(--ease); }
+
+.cat-chevron {
+  width: 16px; height: 16px; color: var(--ink-400);
+  transition: transform 200ms var(--ease);
+}
+.cat-accordion.open .cat-chevron { transform: rotate(180deg); color: var(--ink-700); }
+
+.cat-content {
+  max-height: 0; overflow: hidden;
+  transition: max-height 300ms var(--ease);
+}
+.cat-accordion.open .cat-content { max-height: 3000px; }
+
+.cat-content-inner {
+  padding: 0 8px 8px;
+  border-top: 1px solid var(--ink-100);
+}
+
+.item {
+  padding: 14px; border-radius: 10px;
+  display: flex; gap: 12px; align-items: flex-start;
+  transition: background 180ms var(--ease);
+}
+.item:hover { background: var(--ink-50); }
+.item.done { background: var(--green-soft); }
+
+.item-num {
+  font-family: var(--font-en); font-size: 11px; font-weight: 700;
+  color: var(--ink-500); min-width: 22px; margin-top: 4px; letter-spacing: -0.01em;
+}
+.item.done .item-num { color: var(--green); }
+
+.item-check {
+  width: 20px; height: 20px; border-radius: 6px;
+  border: 1.5px solid var(--ink-300); background: white;
+  flex-shrink: 0; cursor: pointer; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 180ms var(--ease);
+}
+.item-check:hover { border-color: var(--blue); }
+.item-check.checked { background: var(--green); border-color: var(--green); }
+.item-check svg { width: 12px; height: 12px; color: white; opacity: 0; transition: opacity 150ms; }
+.item-check.checked svg { opacity: 1; }
+
+.item-body { flex: 1; min-width: 0; }
+.item-text {
+  font-size: 14px; font-weight: 500; color: var(--ink-900);
+  line-height: 1.5; letter-spacing: -0.01em;
+}
+.item.done .item-text { color: var(--ink-600); }
+.item-principle {
+  font-size: 12px; color: var(--ink-500); margin-top: 3px;
+}
+.item-memo-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600; color: var(--ink-500);
+  padding: 4px 8px; border-radius: 6px; margin-top: 8px;
+  transition: all 180ms var(--ease);
+}
+.item-memo-btn:hover { background: white; color: var(--blue); }
+.item-memo-btn.has { background: var(--blue-soft); color: var(--blue-dark); }
+.item-memo-btn svg { width: 11px; height: 11px; }
+.item-memo-btn .cnt { font-family: var(--font-en); font-weight: 700; }
+
+.memo-area {
+  margin-top: 10px; padding: 12px;
+  background: var(--ink-50); border-radius: 8px;
+  display: none;
+}
+.memo-area.open { display: block; }
+.memo-area textarea {
+  width: 100%; padding: 10px 12px; border-radius: 6px;
+  background: white; border: 1px solid var(--ink-200);
+  font-size: 13px; line-height: 1.55; resize: vertical; min-height: 60px;
+  transition: border-color 180ms;
+}
+.memo-area textarea:focus { border-color: var(--blue); }
+.memo-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 6px; font-size: 10px; color: var(--ink-500);
+}
+.memo-saved { display: inline-flex; align-items: center; gap: 4px; }
+.memo-saved .dot { width: 5px; height: 5px; background: var(--green); border-radius: 50%; }
+.memo-char { font-family: var(--font-en); font-weight: 600; }
+
+.empty {
+  padding: 60px 24px; text-align: center;
+  background: white; border: 1px dashed var(--ink-200);
+  border-radius: 12px;
+}
+.empty svg { width: 36px; height: 36px; color: var(--ink-300); margin-bottom: 12px; }
+.empty h3 { font-size: 14px; font-weight: 600; color: var(--ink-700); margin-bottom: 4px; }
+.empty p { font-size: 12px; color: var(--ink-500); }
+
+.footer {
+  text-align: center; padding: 40px 20px 28px;
+  margin-top: 32px; border-top: 1px solid var(--ink-200);
+  font-size: 12px; color: var(--ink-500);
+}
+.footer strong { color: var(--ink-700); font-weight: 600; }
+.footer-meta { margin-top: 4px; font-size: 11px; color: var(--ink-400); }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: var(--ink-900); color: white;
+  padding: 10px 18px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; z-index: 1000;
+  transition: transform 300ms var(--ease);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast svg { width: 14px; height: 14px; color: var(--green); }
+
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center;
+  z-index: 200; padding: 20px;
+}
+.modal-bg.show { display: flex; }
+.modal {
+  background: white; border-radius: 16px; padding: 24px;
+  max-width: 440px; width: 100%; max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+}
+.modal h2 { font-size: 16px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+.modal-desc { font-size: 12px; color: var(--ink-500); margin-bottom: 18px; }
+.modal-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+.modal-item {
+  padding: 12px; background: var(--ink-50); border-radius: 10px;
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; transition: all 180ms var(--ease);
+  text-align: left; width: 100%;
+}
+.modal-item:hover { background: var(--blue-soft); }
+.modal-item svg { width: 16px; height: 16px; color: var(--blue); flex-shrink: 0; }
+.modal-item-title { font-size: 13px; font-weight: 600; flex: 1; }
+.modal-item-chev { width: 12px; height: 12px; color: var(--ink-400); }
+.modal-foot { display: flex; gap: 8px; justify-content: flex-end; padding-top: 14px; border-top: 1px solid var(--ink-100); }
+.modal-btn {
+  height: 32px; padding: 0 14px; border-radius: 7px;
+  font-size: 12px; font-weight: 600;
+  transition: all 180ms var(--ease);
+}
+.modal-btn.secondary { background: var(--ink-100); color: var(--ink-700); }
+.modal-btn.secondary:hover { background: var(--ink-200); }
+
+.actions-row {
+  display: flex; gap: 8px; justify-content: flex-end;
+  margin-top: 24px; flex-wrap: wrap;
+}
+.action {
+  height: 34px; padding: 0 14px; border-radius: 8px;
+  background: white; border: 1px solid var(--ink-200);
+  font-size: 12px; font-weight: 600; color: var(--ink-600);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: all 180ms var(--ease);
+}
+.action:hover { border-color: var(--blue); color: var(--blue); }
+.action svg { width: 13px; height: 13px; }
+.action.danger:hover { border-color: var(--red); color: var(--red); }
+
+.print-only { display: none; }
+
+@media (max-width: 720px) {
+  .home-stats { grid-template-columns: 1fr; }
+  .home-user-grid { grid-template-columns: 1fr; }
+  .summary-row { grid-template-columns: 1fr; }
+  .navbar { padding: 10px 14px; gap: 6px; }
+  .nav-title { font-size: 13px; gap: 8px; }
+  .nav-title-mark { width: 26px; height: 26px; font-size: 12px; }
+  .nav-title-text { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .save-status { display: none; }
+  .nav-btn span, .nav-btn-primary span:not(.mobile-only) { display: none; }
+  .nav-btn, .nav-btn-primary { padding: 0 10px; height: 36px; }
+  .container { padding: 20px 14px; }
+  .home-title { font-size: 22px; }
+  .home-subtitle { font-size: 13px; }
+  .quarter-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .q-card { padding: 14px; }
+  .q-card-label { font-size: 12px; }
+  .home-stat { padding: 14px 16px; }
+  .home-stat-num { font-size: 22px; }
+  .home-user-card { padding: 16px; }
+  .detail-header { gap: 10px; flex-wrap: wrap; }
+  .detail-title { font-size: 18px; }
+  .detail-months { font-size: 12px; }
+  .summary-card { padding: 14px 16px; }
+  .ring-wrap { width: 64px; height: 64px; }
+  .ring-wrap svg { width: 64px; height: 64px; }
+  .summary-big { font-size: 22px; }
+  .toolbar { gap: 8px; }
+  .segmented { width: 100%; }
+  .seg-btn { flex: 1; }
+  .search-box { max-width: 100%; width: 100%; }
+  .filter-count { width: 100%; text-align: right; margin-left: 0; }
+  .cat-trigger { padding: 14px 14px; gap: 10px; }
+  .cat-trigger-title { font-size: 14px; }
+  .cat-trigger-sub { font-size: 11px; }
+  .cat-mini-bar { width: 36px; }
+  .item { padding: 12px 10px; gap: 10px; }
+  .item-check { width: 24px; height: 24px; }
+  .item-text { font-size: 13.5px; }
+  .item-principle { font-size: 11.5px; }
+  .actions-row { justify-content: stretch; }
+  .actions-row .action { flex: 1; min-width: calc(50% - 4px); justify-content: center; }
+}
+
+@media (max-width: 400px) {
+  .quarter-grid { grid-template-columns: 1fr; }
+  .nav-title-text { max-width: 100px; }
+}
+
+@media print {
+  .navbar, .toolbar, .actions-row, .back-btn, .item-memo-btn, .modal-bg, .toast, .footer, .cat-trigger-right .cat-chevron { display: none !important; }
+  .cat-accordion .cat-content { max-height: none !important; }
+  .memo-area { display: block !important; }
+  body { background: white; }
+  .print-only { display: block; padding: 16px 0; text-align: center; border-bottom: 2px solid var(--ink-900); margin-bottom: 20px; }
+  .print-only h1 { font-size: 18px; font-weight: 800; }
+  .print-only p { font-size: 12px; color: var(--ink-500); margin-top: 6px; }
+  .cat-accordion { break-inside: avoid; page-break-inside: avoid; }
+  .item { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-title" onclick="goHome()">
+    <div class="nav-title-mark">Q</div>
+    <span class="nav-title-text">2026 경기도 교육연구회 회장 체크리스트</span>
+  </div>
+  <div class="nav-actions">
+    <div class="save-status" id="save-status">
+      <span class="save-dot"></span>
+      <span id="save-label">저장됨</span>
+    </div>
+    <button class="nav-btn" onclick="openBackup()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      <span>백업</span>
+    </button>
+    <button class="nav-btn-primary" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span>인쇄</span>
+    </button>
+  </div>
+</nav>
+
+<div class="print-only">
+  <h1>2026 경기도 교육연구회 회장 체크리스트</h1>
+  <p id="print-meta"></p>
+</div>
+
+<div class="container">
+
+  <div id="home-page" class="page active">
+    <div class="home-header">
+      <h1 class="home-title">안녕하세요<span id="home-greeting-name"></span> 👋</h1>
+      <p class="home-subtitle">오늘도 연구회를 위해 애써주셔서 감사합니다</p>
+    </div>
+
+    <div id="mobile-hint" class="mobile-hint" style="display:none;">
+      <div class="mobile-hint-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      </div>
+      <div class="mobile-hint-text">
+        <div class="mobile-hint-title">모바일에서 앱처럼 사용하기</div>
+        <div class="mobile-hint-desc">브라우저 공유 메뉴 → <strong>홈 화면에 추가</strong></div>
+      </div>
+      <button class="mobile-hint-close" onclick="dismissMobileHint()" aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="home-stats">
+      <div class="home-stat">
+        <div class="home-stat-label">이번 분기 달성</div>
+        <div class="home-stat-num"><span id="home-done">0</span><span class="unit">/ 30</span></div>
+        <div class="home-stat-sub"><span id="home-pct">0</span>% 완료</div>
+      </div>
+      <div class="home-stat">
+        <div class="home-stat-label">작성한 메모</div>
+        <div class="home-stat-num"><span id="home-memo">0</span><span class="unit">건</span></div>
+        <div class="home-stat-sub">총 <span id="home-memo-chars">0</span>자 기록</div>
+      </div>
+      <div class="home-stat">
+        <div class="home-stat-label">완료한 카테고리</div>
+        <div class="home-stat-num"><span id="home-cats">0</span><span class="unit">/ 6</span></div>
+        <div class="home-stat-sub">5/5 달성한 카테고리</div>
+      </div>
+    </div>
+
+    <div class="home-section-head">
+      <div class="home-section-title">분기 선택</div>
+      <div class="home-section-hint">Click to open</div>
+    </div>
+    <div class="quarter-grid" id="quarter-grid"></div>
+
+    <div class="home-user-card">
+      <div class="home-user-head">
+        <div class="home-user-title">회장 정보</div>
+        <div style="font-size: 11px; color: var(--ink-400);">인쇄·보고서에 자동 반영</div>
+      </div>
+      <div class="home-user-grid">
+        <div class="home-user-field">
+          <label>회장 이름</label>
+          <input type="text" id="user-name" placeholder="김햇살" onchange="saveUserMeta()">
+        </div>
+        <div class="home-user-field">
+          <label>연구회명</label>
+          <input type="text" id="user-group" placeholder="Q.U.O.K.A" onchange="saveUserMeta()">
+        </div>
+        <div class="home-user-field">
+          <label>소속교</label>
+          <input type="text" id="user-school" placeholder="원일초" onchange="saveUserMeta()">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="detail-page" class="page">
+    <div class="detail-header">
+      <button class="back-btn" onclick="goHome()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        홈
+      </button>
+      <div class="detail-title-row">
+        <div class="detail-title" id="detail-title">2026년 1분기</div>
+        <div class="detail-months" id="detail-months">1~3월</div>
+      </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="summary-card">
+        <div class="summary-main">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 80 80">
+              <circle class="ring-bg" cx="40" cy="40" r="34"/>
+              <circle class="ring-fg" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6" id="ring-fg"/>
+            </svg>
+            <div class="ring-text" id="ring-pct">0%</div>
+          </div>
+          <div class="summary-info">
+            <div class="summary-label">분기 달성률</div>
+            <div class="summary-big"><span id="sum-done">0</span><span class="total"> / 30</span></div>
+            <div class="summary-bar"><div class="summary-bar-fill" id="sum-bar" style="width:0%;"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="memo-stat">
+          <div class="summary-label">기록한 메모</div>
+          <div class="memo-stat-num"><span id="sum-memo">0</span><span class="unit">건</span></div>
+          <div class="memo-stat-sub">총 <span id="sum-memo-chars">0</span>자</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="segmented">
+        <button class="seg-btn active" data-filter="all" onclick="setFilter('all')">전체</button>
+        <button class="seg-btn" data-filter="undone" onclick="setFilter('undone')">미완료</button>
+        <button class="seg-btn" data-filter="done" onclick="setFilter('done')">완료</button>
+        <button class="seg-btn" data-filter="memo" onclick="setFilter('memo')">메모</button>
+      </div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="항목 검색" oninput="renderList()">
+      </div>
+      <div class="filter-count"><strong id="filter-count">30</strong>개 표시</div>
+    </div>
+
+    <div id="list"></div>
+
+    <div class="actions-row">
+      <button class="action" onclick="copyCurrentQuarter()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        요약 복사
+      </button>
+      <button class="action" onclick="exportJSON()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        JSON 내보내기
+      </button>
+      <button class="action danger" onclick="resetCurrentQuarter()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        분기 초기화
+      </button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <strong>Made by Q.U.O.K.A × 경기도교육청</strong>
+    <div class="footer-meta">데이터는 이 브라우저에만 저장됩니다</div>
+  </footer>
+</div>
+
+<div id="backup-modal" class="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h2>백업 및 복원</h2>
+    <div class="modal-desc">분기 데이터를 파일로 저장하거나 복원합니다.</div>
+    <div class="modal-list">
+      <button class="modal-item" onclick="exportJSON()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="modal-item-title">JSON 내보내기</span>
+        <svg class="modal-item-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="modal-item" onclick="document.getElementById('file-input').click(); closeModal();">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span class="modal-item-title">JSON 불러오기</span>
+        <svg class="modal-item-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <input type="file" id="file-input" accept=".json" style="display:none;" onchange="importJSON(event)">
+      <button class="modal-item" onclick="exportCSV()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span class="modal-item-title">CSV 내보내기</span>
+        <svg class="modal-item-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="modal-foot">
+      <button class="modal-btn secondary" onclick="closeModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg">저장되었습니다</span>
+</div>
+
+<script>
+const ITEMS = [
+  { cat: "연계", num: "02", subtitle: "교사 네트워크의 안과 밖을 잇다", color: "#2563EB", items: [
+    { n: 1, text: "월 1회 이상의 대면 모임을 연간 일정에 사전 편성한다", principle: "대면 네트워킹은 연구회 운영의 근간이다" },
+    { n: 2, text: "분과 활동 결과물을 회원 소속 학교의 공개수업·사례발표로 확산한다", principle: "학교 단위 확산이 연구회 저변을 확대한다" },
+    { n: 3, text: "외부 연수·박람회·에듀테크 행사에 회장이 직접 참여하여 교류를 주도한다", principle: "회장의 외부 활동이 연구회 성장의 동력이 된다" },
+    { n: 4, text: "타 연구회 또는 교사 네트워크와의 협업 프로젝트를 1건 이상 운영한다", principle: "연구회 간 협업이 상호 성장을 촉진한다" },
+    { n: 5, text: "지역 거점 회장단과의 정기 소통 체계를 구축한다", principle: "권역별 운영이 회원 접근성을 제고한다" },
+  ]},
+  { cat: "소통", num: "03", subtitle: "연구회의 정체성과 가치를 전달하다", color: "#EC4899", items: [
+    { n: 6, text: "연구회 공식 SNS(인스타그램 등)를 주 1회 이상 운영한다", principle: "지속적 소통이 연구회 인지도를 형성한다" },
+    { n: 7, text: "회장 운영 기록(블로그 등)에 분기별 주요 활동을 상세히 기록한다", principle: "운영 기록이 연구회의 자산으로 축적된다" },
+    { n: 8, text: "연구회 브랜드 이미지(캐릭터·로고)를 일관된 기준으로 활용한다", principle: "통일된 브랜드가 연구회 정체성을 강화한다" },
+    { n: 9, text: "분과별 온라인 소통 채널에 주간 단위 공지·자료 공유가 이루어진다", principle: "지속적 정보 흐름이 분과 활성화의 기반이다" },
+    { n: 10, text: "회장이 회원 개개인을 호명하며 소통하는 문화를 유지한다", principle: "개별화된 소통이 회원 소속감을 형성한다" },
+  ]},
+  { cat: "연구", num: "04", subtitle: "분과 중심의 전문성 심화", color: "#8B6F47", items: [
+    { n: 11, text: "분과와 소모임을 세분화하여 심층 연구가 가능한 규모로 운영한다", principle: "적정 규모의 모임이 연구의 깊이를 확보한다" },
+    { n: 12, text: "AI 도구 활용 영역과 교사 주도 영역을 명확히 구분하여 운영한다", principle: "AI 시대 연구회의 역할 재정의가 필요하다" },
+    { n: 13, text: "정기 모임마다 지도안·자료·사례 등 구체적 산출물을 도출한다", principle: "결과물 중심 운영이 연구회의 실효성을 담보한다" },
+    { n: 14, text: "기본 트랙과 심화 트랙을 구분하여 회원별 참여 부담을 차등화한다", principle: "단계별 운영이 다양한 회원 수요에 대응한다" },
+    { n: 15, text: "연구대회·공모전 준비를 위한 별도 소모임을 운영한다", principle: "목적별 소모임이 연구 성과를 가시화한다" },
+  ]},
+  { cat: "존중", num: "05", subtitle: "운영진과 회원의 역량을 신뢰하다", color: "#F59E0B", items: [
+    { n: 16, text: "운영진 전용 소통 채널을 통해 주간 단위로 업무를 공유한다", principle: "운영진 간 긴밀한 협업이 연구회의 안정성을 확보한다" },
+    { n: 17, text: "운영진에게 권한과 책임을 함께 위임하여 분산형 리더십을 구현한다", principle: "권한 위임이 지속가능한 운영 구조의 핵심이다" },
+    { n: 18, text: "회원의 성과와 기여를 공식 채널에 공유하여 함께 격려한다", principle: "인정과 격려가 회원의 자발적 참여를 유도한다" },
+    { n: 19, text: "회원의 외부 강의·집필·수상 등 성장 기회를 적극적으로 연결한다", principle: "회원 개인의 성장이 연구회 역량으로 환원된다" },
+    { n: 20, text: "MT·워크숍 등 친교 활동을 분기별로 계획하여 운영한다", principle: "친교 활동이 공동체 결속을 강화한다" },
+  ]},
+  { cat: "공유", num: "06", subtitle: "연구 성과를 도교육 생태계로 환원하다", color: "#1E40AF", items: [
+    { n: 21, text: "연구회 산출물을 공식 아카이브(카페·드라이브)에 체계적으로 축적한다", principle: "자료 축적이 차년도 연구의 토대가 된다" },
+    { n: 22, text: "연 1종 이상의 자료집 또는 사례집을 공식 발간한다", principle: "정기 발간이 연구회의 성과를 가시화한다" },
+    { n: 23, text: "연구회 산출물을 경기교육모아 도교육연구회 플랫폼에 탑재한다", principle: "플랫폼 공유가 도내 교사 전체의 자산이 된다" },
+    { n: 24, text: "회원이 외부 강의·교원평가단·자문단으로 진출할 수 있도록 지원한다", principle: "외부 진출이 연구회의 영향력을 확장한다" },
+    { n: 25, text: "에듀테크 기업과의 MOU 또는 콘텐츠 협업을 1건 이상 운영한다", principle: "산학 협력이 현장 교육의 실질적 변화를 견인한다" },
+  ]},
+  { cat: "성찰", num: "07", subtitle: "경기도교육연구회의 일원으로 되짚어보다", color: "#8B5CF6", items: [
+    { n: 26, text: "분기 1회 이상 운영진과 함께 운영 회고 회의를 실시한다", principle: "정기적 회고가 운영의 질을 제고한다" },
+    { n: 27, text: "회원 만족도와 수요를 설문 또는 패들렛 등으로 정기 수집한다", principle: "회원 의견 수렴이 운영 개선의 근거가 된다" },
+    { n: 28, text: "경기교육 연구 FESTA 등 도교육청 행사에 적극 참여하여 타 연구회와 교류한다", principle: "타 연구회와의 교류가 새로운 시각을 제공한다" },
+    { n: 29, text: "회원이 제안한 발전 방향을 차년도 운영 계획에 반영한다", principle: "회원 주도의 설계가 지속가능성을 확보한다" },
+    { n: 30, text: "회장 본인의 업무 부담 수준을 정기 점검하여 지속가능한 운영을 유지한다", principle: "회장의 지속가능성이 연구회의 지속가능성이다" },
+  ]},
+];
+
+const currentYear = new Date().getFullYear();
+const STORAGE_KEY = 'quoka_checklist_v4';
+const USER_KEY = 'quoka_user_v4';
+
+let data = loadData();
+let userMeta = loadUserMeta();
+let currentQuarter = getCurrentQuarter();
+let filter = 'all';
+let openCats = {};
+let lastSavedAt = loadLastSaved();
+
+function loadLastSaved() {
+  try { const r = localStorage.getItem('quoka_last_saved'); if (r) return parseInt(r); } catch (e) {}
+  return null;
+}
+
+function markSaved() {
+  lastSavedAt = Date.now();
+  try { localStorage.setItem('quoka_last_saved', String(lastSavedAt)); } catch (e) {}
+  updateSaveStatus();
+}
+
+function updateSaveStatus() {
+  const el = document.getElementById('save-label');
+  const box = document.getElementById('save-status');
+  if (!el || !box) return;
+  if (!lastSavedAt) {
+    el.textContent = '대기 중';
+    box.classList.remove('saving');
+    return;
+  }
+  const diff = Math.floor((Date.now() - lastSavedAt) / 1000);
+  let text;
+  if (diff < 5) text = '방금 저장됨';
+  else if (diff < 60) text = diff + '초 전 저장';
+  else if (diff < 3600) text = Math.floor(diff / 60) + '분 전 저장';
+  else if (diff < 86400) text = Math.floor(diff / 3600) + '시간 전 저장';
+  else text = Math.floor(diff / 86400) + '일 전 저장';
+  el.textContent = text;
+  box.classList.remove('saving');
+}
+
+function showSavingState() {
+  const box = document.getElementById('save-status');
+  const el = document.getElementById('save-label');
+  if (!box || !el) return;
+  box.classList.add('saving');
+  el.textContent = '저장 중...';
+}
+
+function loadData() {
+  try { const r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch (e) {}
+  for (const old of ['quoka_compass_v3', 'quoka_checklist_v2', 'quoka_checklist_v1']) {
+    try { const r = localStorage.getItem(old); if (r) return JSON.parse(r); } catch (e) {}
+  }
+  return {};
+}
+function saveData() {
+  showSavingState();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    markSaved();
+  } catch (e) {
+    toast('저장 실패');
+    const el = document.getElementById('save-label');
+    const box = document.getElementById('save-status');
+    if (el) el.textContent = '저장 실패';
+    if (box) box.classList.remove('saving');
+  }
+}
+function loadUserMeta() { try { const r = localStorage.getItem(USER_KEY); if (r) return JSON.parse(r); } catch (e) {} return { name: '', group: 'Q.U.O.K.A', school: '' }; }
+function saveUserMeta() {
+  userMeta = { name: document.getElementById('user-name').value, group: document.getElementById('user-group').value, school: document.getElementById('user-school').value };
+  try { localStorage.setItem(USER_KEY, JSON.stringify(userMeta)); } catch (e) {}
+  updateHomeGreeting(); updatePrintHead();
+}
+function getCurrentQuarter() { const m = new Date().getMonth(); return currentYear + '-Q' + (Math.floor(m / 3) + 1); }
+function getQuarterData(q) {
+  if (!data[q]) data[q] = { checks: {}, memos: {}, openMemos: {} };
+  if (!data[q].openMemos) data[q].openMemos = {};
+  return data[q];
+}
+function qLabel(q) { const [y, quarter] = q.split('-'); return y + '년 ' + quarter.replace('Q', '') + '분기'; }
+function qMonths(q) { const qn = parseInt(q.split('Q')[1]); const start = (qn - 1) * 3 + 1; return start + '~' + (start + 2) + '월'; }
+
+function goHome() {
+  document.getElementById('home-page').classList.add('active');
+  document.getElementById('detail-page').classList.remove('active');
+  window.scrollTo(0, 0);
+  renderHome();
+}
+
+function goDetail(q) {
+  currentQuarter = q;
+  document.getElementById('home-page').classList.remove('active');
+  document.getElementById('detail-page').classList.add('active');
+  window.scrollTo(0, 0);
+  openCats = {};
+  renderDetail();
+}
+
+function updateHomeGreeting() {
+  const el = document.getElementById('home-greeting-name');
+  el.textContent = userMeta.name ? ', ' + userMeta.name + ' 회장님' : '';
+}
+
+function renderHome() {
+  updateHomeGreeting();
+
+  document.getElementById('user-name').value = userMeta.name || '';
+  document.getElementById('user-group').value = userMeta.group || 'Q.U.O.K.A';
+  document.getElementById('user-school').value = userMeta.school || '';
+
+  const qd = getQuarterData(getCurrentQuarter());
+  const done = Object.values(qd.checks).filter(v => v).length;
+  const pct = Math.round((done / 30) * 100);
+  document.getElementById('home-done').textContent = done;
+  document.getElementById('home-pct').textContent = pct;
+
+  const memos = Object.values(qd.memos).filter(m => m && m.trim());
+  document.getElementById('home-memo').textContent = memos.length;
+  document.getElementById('home-memo-chars').textContent = memos.reduce((a, m) => a + m.length, 0).toLocaleString();
+
+  let doneCats = 0;
+  ITEMS.forEach(cat => {
+    const catDone = cat.items.filter(i => qd.checks[i.n]).length;
+    if (catDone === cat.items.length) doneCats++;
+  });
+  document.getElementById('home-cats').textContent = doneCats;
+
+  const grid = document.getElementById('quarter-grid');
+  grid.innerHTML = '';
+  const quarters = [];
+  for (let y = currentYear; y >= currentYear - 1; y--) for (let q = 4; q >= 1; q--) quarters.push(y + '-Q' + q);
+  const current = getCurrentQuarter();
+
+  quarters.slice(0, 6).forEach(q => {
+    const qd = data[q];
+    const done = qd ? Object.values(qd.checks || {}).filter(v => v).length : 0;
+    const pct = Math.round((done / 30) * 100);
+    const card = document.createElement('button');
+    card.className = 'q-card' + (q === current ? ' current' : '');
+    card.innerHTML = `
+      <div class="q-card-head">
+        <div class="q-card-label">${qLabel(q)}</div>
+        ${q === current ? '<div class="q-card-badge">NOW</div>' : ''}
+      </div>
+      <div class="q-card-months">${qMonths(q)}</div>
+      <div class="q-card-progress">
+        <div class="q-card-bar"><div class="q-card-bar-fill" style="width:${pct}%"></div></div>
+        <div class="q-card-num">${done}<span class="total">/30</span></div>
+      </div>
+    `;
+    card.onclick = () => goDetail(q);
+    grid.appendChild(card);
+  });
+}
+
+function renderDetail() {
+  document.getElementById('detail-title').textContent = qLabel(currentQuarter);
+  document.getElementById('detail-months').textContent = qMonths(currentQuarter);
+  renderSummary();
+  renderList();
+  updatePrintHead();
+}
+
+function renderSummary() {
+  const qd = getQuarterData(currentQuarter);
+  const done = Object.values(qd.checks).filter(v => v).length;
+  const pct = Math.round((done / 30) * 100);
+
+  document.getElementById('ring-pct').textContent = pct + '%';
+  const c = 2 * Math.PI * 34;
+  document.getElementById('ring-fg').style.strokeDasharray = c;
+  document.getElementById('ring-fg').style.strokeDashoffset = c - (pct / 100) * c;
+
+  document.getElementById('sum-done').textContent = done;
+  document.getElementById('sum-bar').style.width = pct + '%';
+
+  const memos = Object.values(qd.memos).filter(m => m && m.trim());
+  document.getElementById('sum-memo').textContent = memos.length;
+  document.getElementById('sum-memo-chars').textContent = memos.reduce((a, m) => a + m.length, 0).toLocaleString();
+}
+
+function renderList() {
+  const qd = getQuarterData(currentQuarter);
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+  let visible = 0;
+
+  ITEMS.forEach(cat => {
+    let items = cat.items;
+    if (filter === 'done') items = items.filter(i => qd.checks[i.n]);
+    else if (filter === 'undone') items = items.filter(i => !qd.checks[i.n]);
+    else if (filter === 'memo') items = items.filter(i => qd.memos[i.n] && qd.memos[i.n].trim());
+    if (q) items = items.filter(i => i.text.toLowerCase().includes(q) || i.principle.toLowerCase().includes(q));
+
+    if (items.length === 0 && (filter !== 'all' || q)) return;
+
+    const done = cat.items.filter(i => qd.checks[i.n]).length;
+    const pct = Math.round((done / cat.items.length) * 100);
+    const complete = done === cat.items.length;
+
+    const isOpen = openCats[cat.cat] || (q !== '' && items.length > 0);
+    if (q !== '' && items.length > 0) openCats[cat.cat] = true;
+
+    const acc = document.createElement('div');
+    acc.className = 'cat-accordion' + (isOpen ? ' open' : '');
+    acc.innerHTML = `
+      <button class="cat-trigger" onclick="toggleCat('${cat.cat}')">
+        <div class="cat-dot" style="background:${cat.color}"></div>
+        <span class="cat-trigger-num">${cat.num}</span>
+        <div class="cat-trigger-main">
+          <div class="cat-trigger-title">${cat.cat}</div>
+          <div class="cat-trigger-sub">${cat.subtitle}</div>
+        </div>
+        <div class="cat-trigger-right">
+          <div class="cat-mini-bar"><div class="cat-mini-bar-fill" style="width:${pct}%;background:${cat.color}"></div></div>
+          <div class="cat-trigger-count ${complete ? 'complete' : ''}">${done}<span class="total">/${cat.items.length}</span></div>
+          <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </button>
+      <div class="cat-content">
+        <div class="cat-content-inner"></div>
+      </div>
+    `;
+
+    const inner = acc.querySelector('.cat-content-inner');
+    items.forEach(it => {
+      visible++;
+      const isDone = !!qd.checks[it.n];
+      const memo = qd.memos[it.n] || '';
+      const memoOpen = !!qd.openMemos[it.n];
+      const item = document.createElement('div');
+      item.className = 'item' + (isDone ? ' done' : '');
+      item.innerHTML = `
+        <div class="item-num">${String(it.n).padStart(2, '0')}</div>
+        <div class="item-check ${isDone ? 'checked' : ''}" onclick="toggleCheck(${it.n}); event.stopPropagation();">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="item-body">
+          <div class="item-text">${it.text}</div>
+          <div class="item-principle">${it.principle}</div>
+          <button class="item-memo-btn ${memo.trim() ? 'has' : ''}" onclick="toggleMemo(${it.n}); event.stopPropagation();">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            ${memo.trim() ? `메모 <span class="cnt">${memo.length}</span>자` : '메모 추가'}
+          </button>
+          <div class="memo-area ${memoOpen ? 'open' : ''}" id="memo-${it.n}">
+            <textarea placeholder="증빙, 일자, 담당자 등 자유롭게 기록" onblur="saveMemo(${it.n}, this.value)">${memo}</textarea>
+            <div class="memo-foot">
+              <span class="memo-saved"><span class="dot"></span>자동 저장됨</span>
+              <span class="memo-char"><span id="char-${it.n}">${memo.length}</span>자</span>
+            </div>
+          </div>
+        </div>
+      `;
+      const ta = item.querySelector('textarea');
+      if (ta) ta.addEventListener('input', e => {
+        const el = document.getElementById('char-' + it.n); if (el) el.textContent = e.target.value.length;
+      });
+      inner.appendChild(item);
+    });
+    list.appendChild(acc);
+  });
+
+  document.getElementById('filter-count').textContent = visible;
+  if (visible === 0) {
+    list.innerHTML = `<div class="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <h3>결과가 없어요</h3>
+      <p>필터나 검색어를 바꿔보세요</p>
+    </div>`;
+  }
+}
+
+function toggleCat(cat) {
+  openCats[cat] = !openCats[cat];
+  renderList();
+}
+
+function toggleCheck(n) {
+  const qd = getQuarterData(currentQuarter);
+  qd.checks[n] = !qd.checks[n];
+  saveData();
+  if (qd.checks[n]) {
+    const done = Object.values(qd.checks).filter(v => v).length;
+    if (done === 30) toast('30개 모두 완료! 완벽한 분기입니다');
+    else toast(`${done}/30 완료`);
+  }
+  renderSummary();
+  renderListPartial();
+}
+
+function renderListPartial() {
+  const qd = getQuarterData(currentQuarter);
+  document.querySelectorAll('.cat-accordion').forEach((acc, catIdx) => {
+    const cat = ITEMS[catIdx];
+    const done = cat.items.filter(i => qd.checks[i.n]).length;
+    const pct = Math.round((done / cat.items.length) * 100);
+    const complete = done === cat.items.length;
+    const countEl = acc.querySelector('.cat-trigger-count');
+    const barEl = acc.querySelector('.cat-mini-bar-fill');
+    if (countEl) {
+      countEl.innerHTML = `${done}<span class="total">/${cat.items.length}</span>`;
+      countEl.classList.toggle('complete', complete);
+    }
+    if (barEl) barEl.style.width = pct + '%';
+  });
+  document.querySelectorAll('.item').forEach(item => {
+    const checkEl = item.querySelector('.item-check');
+    if (!checkEl) return;
+    const onclick = checkEl.getAttribute('onclick') || '';
+    const m = onclick.match(/toggleCheck\((\d+)\)/);
+    if (!m) return;
+    const n = parseInt(m[1]);
+    const isDone = !!qd.checks[n];
+    item.classList.toggle('done', isDone);
+    checkEl.classList.toggle('checked', isDone);
+  });
+}
+
+function toggleMemo(n) {
+  const qd = getQuarterData(currentQuarter);
+  qd.openMemos[n] = !qd.openMemos[n];
+  saveData();
+  const el = document.getElementById('memo-' + n);
+  if (el) {
+    el.classList.toggle('open');
+    const ta = el.querySelector('textarea');
+    if (ta && el.classList.contains('open')) setTimeout(() => ta.focus(), 60);
+  }
+}
+
+function saveMemo(n, v) {
+  const qd = getQuarterData(currentQuarter);
+  qd.memos[n] = v;
+  saveData();
+  renderSummary();
+
+  const btn = document.querySelector(`button[onclick="toggleMemo(${n}); event.stopPropagation();"]`);
+  if (btn) {
+    if (v.trim()) {
+      btn.classList.add('has');
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 메모 <span class="cnt">${v.length}</span>자`;
+    } else {
+      btn.classList.remove('has');
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> 메모 추가`;
+    }
+  }
+}
+
+function setFilter(f) {
+  filter = f;
+  document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+  renderList();
+}
+
+function updatePrintHead() {
+  const parts = [];
+  if (userMeta.group) parts.push(userMeta.group);
+  if (userMeta.name) parts.push('회장 ' + userMeta.name);
+  if (userMeta.school) parts.push(userMeta.school);
+  parts.push(qLabel(currentQuarter) + ' (' + qMonths(currentQuarter) + ')');
+  document.getElementById('print-meta').textContent = parts.join(' · ');
+}
+
+function toast(msg) {
+  document.getElementById('toast-msg').textContent = msg;
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function copyCurrentQuarter() {
+  const qd = getQuarterData(currentQuarter);
+  const done = Object.values(qd.checks).filter(v => v).length;
+  let t = `[${userMeta.group || 'Q.U.O.K.A'}] ${qLabel(currentQuarter)} 운영 점검\n회장: ${userMeta.name || '___'} (${userMeta.school || '___'})\n달성: ${done}/30 (${Math.round(done/30*100)}%)\n\n`;
+  ITEMS.forEach(cat => {
+    const cd = cat.items.filter(i => qd.checks[i.n]).length;
+    t += `[${cat.num} ${cat.cat}] ${cd}/${cat.items.length}\n`;
+    cat.items.forEach(i => {
+      t += `  ${qd.checks[i.n] ? '✓' : '□'} ${i.n}. ${i.text}\n`;
+      if (qd.memos[i.n] && qd.memos[i.n].trim()) t += `     └ ${qd.memos[i.n].replace(/\n/g, ' ')}\n`;
+    });
+    t += '\n';
+  });
+  navigator.clipboard.writeText(t).then(() => toast('클립보드에 복사됨'));
+}
+
+function exportJSON() {
+  const p = { meta: userMeta, data: data, exportedAt: new Date().toISOString(), version: 4 };
+  const b = new Blob([JSON.stringify(p, null, 2)], { type: 'application/json' });
+  const u = URL.createObjectURL(b);
+  const a = document.createElement('a');
+  a.href = u; a.download = `quoka_${userMeta.name || 'user'}_${new Date().toISOString().slice(0,10)}.json`; a.click();
+  URL.revokeObjectURL(u); toast('JSON 저장됨');
+  closeModal();
+}
+
+function exportCSV() {
+  let csv = '\ufeff분기,카테고리번호,카테고리,항목번호,점검항목,운영원칙,완료여부,메모\n';
+  Object.keys(data).sort().forEach(q => {
+    const qd = data[q];
+    ITEMS.forEach(cat => cat.items.forEach(it => {
+      const done = qd.checks[it.n] ? 'O' : 'X';
+      const memo = (qd.memos[it.n] || '').replace(/"/g, '""').replace(/\n/g, ' ');
+      csv += `"${q}","${cat.num}","${cat.cat}","${it.n}","${it.text}","${it.principle}","${done}","${memo}"\n`;
+    }));
+  });
+  const b = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const u = URL.createObjectURL(b);
+  const a = document.createElement('a'); a.href = u; a.download = `quoka_${new Date().toISOString().slice(0,10)}.csv`; a.click();
+  URL.revokeObjectURL(u); toast('CSV 저장됨'); closeModal();
+}
+
+function importJSON(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const p = JSON.parse(ev.target.result);
+      if (p.data && confirm('현재 데이터를 덮어쓸까요?')) {
+        data = p.data;
+        if (p.meta) userMeta = p.meta;
+        saveData();
+        try { localStorage.setItem(USER_KEY, JSON.stringify(userMeta)); } catch (e) {}
+        if (document.getElementById('home-page').classList.contains('active')) renderHome();
+        else renderDetail();
+        toast('불러오기 완료');
+      }
+    } catch { toast('파일 오류'); }
+  };
+  r.readAsText(file); e.target.value = '';
+}
+
+function resetCurrentQuarter() {
+  if (!confirm(qLabel(currentQuarter) + ' 데이터를 초기화할까요?')) return;
+  delete data[currentQuarter]; saveData(); renderDetail(); toast('초기화됨');
+}
+
+function openBackup() { document.getElementById('backup-modal').classList.add('show'); }
+function closeModal() { document.getElementById('backup-modal').classList.remove('show'); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+  if ((e.ctrlKey || e.metaKey) && e.key === 'p') { e.preventDefault(); window.print(); }
+});
+
+function dismissMobileHint() {
+  try { localStorage.setItem('quoka_mobile_hint_dismissed', '1'); } catch (e) {}
+  const el = document.getElementById('mobile-hint');
+  if (el) el.style.display = 'none';
+}
+
+function maybeShowMobileHint() {
+  const isMobile = window.matchMedia('(max-width: 720px)').matches;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem('quoka_mobile_hint_dismissed') === '1'; } catch (e) {}
+  if (isMobile && !isStandalone && !dismissed) {
+    const el = document.getElementById('mobile-hint');
+    if (el) el.style.display = 'flex';
+  }
+}
+
+renderHome();
+updateSaveStatus();
+setInterval(updateSaveStatus, 15000);
+maybeShowMobileHint();
+</script>
+
+</body>
+</html>
